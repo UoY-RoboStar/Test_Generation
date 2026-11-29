@@ -1868,7 +1868,8 @@ function (sequential) initial_events' :: "real \<Rightarrow> nat \<Rightarrow> (
       ((knowns1, unknowns1, hiddens1, _), (knowns2, unknowns2, hiddens2, _)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, None))"
 | "initial_events' ts n (astExtChoice P Q) s =
   (case (initial_events' ts n P s, initial_events' ts n Q s) of
-      ((knowns1, unknowns1, hiddens1, _), (knowns2, unknowns2, hiddens2, _)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, None))"
+      ((knowns1, unknowns1, hiddens1, opt1), (knowns2, unknowns2, hiddens2, opt2)) \<Rightarrow>
+        (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, case opt1 of Some s1 \<Rightarrow> Some s1 | None \<Rightarrow> opt2))"
 | "initial_events' ts n (astParallelAct mrg cs P Q) s =
   (case (initial_events' ts n P s, initial_events' ts n Q s) of
       ((ks1, uks1, hs1, opt1), (ks2, uks2, hs2, opt2)) \<Rightarrow>
