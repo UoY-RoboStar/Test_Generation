@@ -1,0 +1,4 @@
+session Rescue_Drone = Test_Generation +
+  options [document = false]
+  theories
+    Rescue_Untimed

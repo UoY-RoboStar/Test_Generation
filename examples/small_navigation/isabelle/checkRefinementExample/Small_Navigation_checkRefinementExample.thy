@@ -1,0 +1,857 @@
+theory Small_Navigation_checkRefinementExample
+  imports
+    "Navigation_Small.Small_Navigation"
+    "Test_Generation.TestGen"
+    Small_Navigation_Mutant_1
+    Small_Navigation_Mutant_2
+    Small_Navigation_Mutant_3
+    Small_Navigation_Mutant_4
+    Small_Navigation_Mutant_5
+    Small_Navigation_Mutant_6
+    Small_Navigation_Mutant_7
+    Small_Navigation_Mutant_8
+    Small_Navigation_Mutant_9
+begin
+
+section \<open>Untimed checkRefinement results\<close>
+
+text \<open>Target and pose values range from zero to two. For Mutants 1 to 7 checkRefinement returns a trace of
+  the mutant that the original does not have; for Mutants 8 and 9 rct_refine proves the refinement.\<close>
+
+declare [[testgen_timeout = 15000]]
+
+declare
+  Small_Navigation.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+declare
+  Small_Navigation.Navigation.enteredSS_in_stmbd_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation.Navigation.renameTriggerEvents_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+fun expect_counterexample thy name spec impl expected =
+  let
+    val ctxt = Named_Target.theory_init thy
+    val (result, _) = Timeout.apply (Time.fromSeconds 60)
+      (fn () => checkRefinement ctxt spec impl) ()
+    fun show_trace trace = commas (map (Syntax.string_of_term ctxt) trace)
+  in
+    case result of
+      SOME (SOME trace) =>
+        if eq_list (op aconv) (trace, HOLogic.dest_list expected) then
+          writeln (name ^ ": " ^ show_trace trace)
+        else error (name ^ ": unexpected trace: " ^ show_trace trace)
+    | SOME NONE => error (name ^ ": no counterexample returned")
+    | NONE => error (name ^ ": refinement proved")
+  end
+
+fun expect_refinement thy name spec impl =
+  let
+    val ctxt = Named_Target.theory_init thy
+    val (result, _) = Timeout.apply (Time.fromSeconds 60)
+      (fn () => checkRefinement ctxt spec impl) ()
+    fun show_trace trace = commas (map (Syntax.string_of_term ctxt) trace)
+  in
+    case result of
+      NONE => writeln (name ^ ": refinement proved")
+    | SOME NONE => error (name ^ ": no counterexample returned")
+    | SOME (SOME trace) => error (name ^ ": unexpected trace: " ^ show_trace trace)
+  end
+\<close>
+
+subsection \<open>Check refinement of model against itself\<close>
+
+text \<open>rct_refine proves that the original model refines itself.\<close>
+
+lemma self_refinement:
+  "ref_by Small_Navigation.Navigation.Small_Navigation
+    Small_Navigation.Navigation.Small_Navigation"
+  by rct_refine
+
+subsection \<open>Mutant 1\<close>
+
+(* transition move: position < target changed to position <= target *)
+
+declare
+  Small_Navigation_Mutant_1.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_1.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 1"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_1.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N0, globalpose_in_C N0, proposal_out_C N1]"}
+\<close>
+
+subsection \<open>Mutant 2\<close>
+
+(* transition move: proposal!1 changed to proposal!2 *)
+
+declare
+  Small_Navigation_Mutant_2.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_2.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 2"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_2.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N1, globalpose_in_C N0, proposal_out_C N2]"}
+\<close>
+
+subsection \<open>Mutant 3\<close>
+
+(* transition stop: condition removed *)
+
+declare
+  Small_Navigation_Mutant_3.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_3.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 3"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_3.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N1, globalpose_in_C N0, proposal_out_C N0]"}
+\<close>
+
+subsection \<open>Mutant 4\<close>
+
+(* transition stopApplied: action targetReached removed *)
+
+declare
+  Small_Navigation_Mutant_4.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_4.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 4"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_4.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N0, globalpose_in_C N0, proposal_out_C N0,
+    OAApplied_in_C (), terminate_C ()]"}
+\<close>
+
+subsection \<open>Mutant 5\<close>
+
+(* transition moveApplied: target WaitForPose changed to WaitTarget *)
+
+declare
+  Small_Navigation_Mutant_5.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_5.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 5"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_5.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N1, globalpose_in_C N0, proposal_out_C N1,
+    OAApplied_in_C (), setTarget_in_C N0]"}
+\<close>
+
+subsection \<open>Mutant 6\<close>
+
+(* transition samplePosition: trigger globalpose?position changed to globalpose?target *)
+
+declare
+  Small_Navigation_Mutant_6.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_6.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 6"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_6.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N0, globalpose_in_C N1, proposal_out_C N1]"}
+\<close>
+
+subsection \<open>Mutant 7\<close>
+
+(* transition move: target WaitMoveApplied changed to WaitStopApplied *)
+
+declare
+  Small_Navigation_Mutant_7.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_7.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_counterexample \<^theory> "Mutant 7"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_7.Navigation.Small_Navigation}
+    @{term "[setTarget_in_C N1, globalpose_in_C N0, proposal_out_C N1,
+    OAApplied_in_C (), targetReached_out_C ()]"}
+\<close>
+
+subsection \<open>Mutant 8\<close>
+
+(* transition stop: position >= target changed to position > target *)
+
+declare
+  Small_Navigation_Mutant_8.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_8.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_refinement \<^theory> "Mutant 8"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_8.Navigation.Small_Navigation}
+\<close>
+
+subsection \<open>Mutant 9\<close>
+
+(* transition move removed *)
+
+declare
+  Small_Navigation_Mutant_9.Navigation.Small_Navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveJct_i0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitTarget_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitForPose_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveFn_f0_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Trans_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Transc_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Memory_target_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Memory_position_Navigation_small_navigation_rec_fun_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.SSTOP_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.During_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Behaviour_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.During_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Behaviour_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.During_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Behaviour_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.During_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Behaviour_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Termination_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.composeNodes_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.ncCoreBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.ncBehaviour_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.machineBody_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.varMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.stateful_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.sharedVarMemory_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.stm_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveJct_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_i0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Exiting_WaitTarget_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Exiting_WaitForPose_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveJct_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_CheckPosition_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Exiting_WaitMoveApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Inactive_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Exiting_WaitStopApplied_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.InactiveFn_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Activation_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Entering_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Active_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Interrupted_f0_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Trans_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Transc_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Memory_target_Navigation_small_navigation_def [rct_defs]
+  Small_Navigation_Mutant_9.Navigation.Memory_position_Navigation_small_navigation_def [rct_defs]
+
+ML \<open>
+  expect_refinement \<^theory> "Mutant 9"
+    @{term Small_Navigation.Navigation.Small_Navigation}
+    @{term Small_Navigation_Mutant_9.Navigation.Small_Navigation}
+\<close>
+
+end

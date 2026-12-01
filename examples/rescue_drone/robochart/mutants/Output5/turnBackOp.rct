@@ -1,0 +1,15 @@
+diagram turnBackOp operation turnBack ( ) {
+	event setAngularVelocity : real * real * real
+	initial i0
+	final f0
+	transition t0 {
+		from i0
+		to f0
+		action 
+	
+	setVelocity ! (| 0 , 0 , 0 |) ; setAngularVelocity ! (| PI , 0 , 0 |) ; wait ( 1 ) ; setAngularVelocity ! (| 0 , 0 , 0 |)
+	}
+event setVelocity : real * real * real
+const PI : real
+}
+

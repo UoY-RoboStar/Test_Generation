@@ -94,12 +94,51 @@ method cyphy_hide_out =
 method cyphy_factor_hiding uses add =
   ((simp only: cyphy_hiding_outward HOL.simp_thms add)?, (cyphy_hide_out+)?)
 
+(* From cExtChoice_ge1 and cExtChoice_ge2. *)
+lemma le_cExtChoiceI1: "L \<le> P \<Longrightarrow> L \<le> cExtChoice P (Q :: 'e cyphyprocess)"
+  by (rule order_trans[OF _ cExtChoice_ge1])
+
+lemma le_cExtChoiceI2: "L \<le> Q \<Longrightarrow> L \<le> cExtChoice P (Q :: 'e cyphyprocess)"
+  by (rule order_trans[OF _ cExtChoice_ge2])
+
+(* From cGuard_unit_bool, cBoolGuard_def and RF-09. *)
+lemma cGuard_unit_imp_mono:
+  fixes b c :: "unit \<Rightarrow> bool" and P Q :: "'e cyphyprocess"
+  assumes "b () \<Longrightarrow> c ()" "b () \<Longrightarrow> P \<le> Q"
+  shows "cGuard b P \<le> cGuard c Q"
+proof -
+  have "cBoolGuard (b ()) P \<le> cBoolGuard (c ()) Q"
+    using assms by (cases "b ()"; cases "c ()"; simp add: cBoolGuard_def ax_stop_least)
+  then show ?thesis by (simp only: cGuard_unit_bool)
+qed
+
+lemma if_le_mono:
+  fixes c :: bool
+  shows "(c \<Longrightarrow> P \<le> P') \<Longrightarrow> (HOL.Not c \<Longrightarrow> Q \<le> Q') \<Longrightarrow>
+    (if c then P else Q) \<le> (if c then P' else Q')"
+  by simp
+
+method rct_refine_mono =
+  (rule order_refl
+   | (match conclusion in
+        "cExtChoice L1 L2 \<le> R" for L1 L2 R \<Rightarrow>
+          \<open>rule cExtChoice_same_bound; rct_refine_mono\<close>
+      \<bar> "L \<le> cExtChoice R1 R2" for L R1 R2 \<Rightarrow>
+          \<open>(rule le_cExtChoiceI1; rct_refine_mono) | (rule le_cExtChoiceI2; rct_refine_mono)\<close>
+      \<bar> "cGuard b P \<le> cGuard c Q" for b c P Q \<Rightarrow>
+          \<open>rule cGuard_unit_imp_mono, solves \<open>simp add: SEXP_def\<close>, rct_refine_mono\<close>
+      \<bar> _ \<Rightarrow>
+          \<open>rule cHide_mono cParallelAct_mono cRename_mono cSeq_mono cSync_mono cInput_mono cOutput_mono
+             cInterrupt_mono cEventPrefix_mono cInputPrefix_unit_mono cyphy_joint_lfp_mono lfp_mono
+             if_le_mono; rct_refine_mono\<close>))
+
 text \<open>rct_refine unfolds the definitions declared rct_defs and applies cyphy_factor_hiding. It then
-  tries rct_refine_core, then the monotonicity laws, then rct_normalise.
-  The first two are kept only if they prove the goal.\<close>
+  tries rct_refine_core, then rct_refine_mono, then the monotonicity laws, then rct_normalise.
+  The first three are kept only if they prove the goal.\<close>
 method rct_refine =
   (((simp only: rct_defs)?, cyphy_factor_hiding),
   (solves \<open>rct_refine_core\<close> |
+   solves \<open>(simp only: ref_by_cyphyaction_def)?, rct_refine_mono\<close> |
    solves \<open>auto intro!: cyphy_refinement intro: cyphy_joint_lfp_mono
      simp add: rct_defs ax_executable_step_laws cyphy_normalisation
        ref_by_cyphyaction_def\<close> | rct_normalise))

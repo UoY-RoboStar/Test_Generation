@@ -221,9 +221,6 @@ definition renameTriggerEvents_Navigation_small_navigation :: "(mychan \<times> 
      \<lbrace> OAApplied__in n \<mapsto> OAApplied_in () | n. True \<rbrace> \<union>
      \<lbrace> setTarget__in (n, v) \<mapsto> setTarget_in v | (n, v). True \<rbrace>"
 (* Changed the action type from action to cyphyaction and added the | between equations. *)
-(* The processes follow the Ranger example (Ax_CyPhyCircus examples/Ranger_CyPhyCircus.thy): each group of
-   mutually recursive processes is one recursive block, and the blocks and definitions appear in
-   dependency order. *)
 
 (* SSTOP is defined as an lfp directly, since recursive cannot unfold a block that refers to
    a process from an earlier recursive block. SSTOP_unfold restates the original equation. *)

@@ -1,0 +1,3 @@
+session Rescue_Drone_checkRefinementExample = Rescue_Drone +
+  options [document = false]
+  theories Rescue_Drone_checkRefinementExample
