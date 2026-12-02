@@ -1846,36 +1846,40 @@ fun rename_events :: "('e \<times> 'e) list \<Rightarrow> 'e visibility list \<R
     (case_list [Visible e] (#) (List.map_filter (\<lambda>(a,b). if fast_equal a e then Some (Visible b) else None) alist)) @ rename_events alist xs"
 | "rename_events alist (Hidden n e # xs) = Hidden n e # rename_events alist xs"
 
-function (sequential) initial_events' :: "real \<Rightarrow> nat \<Rightarrow> ('e, 's) cyphyast \<Rightarrow> 's \<Rightarrow> 'e visibility list \<times> (('e \<Rightarrow> bool) \<times> 'e) list \<times> (('e \<Rightarrow> bool) \<times> 'e) list  \<times> 's option" where
-  "initial_events' ts n astSkip s = ([], [], [], Some s)"
-| "initial_events' ts n (astAssigns subst) s = ([], [], [], Some (subst s))"
-| "initial_events' ts n astStop s = ([], [], [], None)"
-| "initial_events' ts n astChaos s = ([], [], [], None)"
-| "initial_events' ts n (astAssume pred) s = ([], [], [], if pred s then Some s else None)"
-| "initial_events' ts n (astEvolve f pred) s = ([], [], [], Some (if pred s then s else f ts s))"
-| "initial_events' ts n (astSyncPrefix e P) s = ([Visible (build\<^bsub>e\<^esub> ())], [], [], None)"
-| "initial_events' ts n (astEventPrefix e P) s = ([Visible e], [], [], None)"
-| "initial_events' ts n (astOutputPrefix f P) s = ([Visible (f s)], [], [], None)"
-| "initial_events' ts n (astInputPrefix F re) s = ([], [(\<lambda>e. (Not o Option.is_none o F) e, re)], [], None)"
+definition concat_initials :: "('a list \<times> 'b list \<times> 'c list \<times> 'd list) list \<Rightarrow> 'a list \<times> 'b list \<times> 'c list \<times> 'd list" where
+  "concat_initials rs = (concat (map fst rs), concat (map (fst o snd) rs), concat (map (fst o snd o snd) rs), concat (map (snd o snd o snd) rs))"
+
+function (sequential) initial_events' :: "real \<Rightarrow> nat \<Rightarrow> ('e, 's) cyphyast \<Rightarrow> 's \<Rightarrow> 'e visibility list \<times> (('e \<Rightarrow> bool) \<times> 'e) list \<times> (('e \<Rightarrow> bool) \<times> 'e) list  \<times> 's list" where
+  "initial_events' ts n astSkip s = ([], [], [], [s] )"
+| "initial_events' ts n (astAssigns subst) s = ([], [], [], [subst s] )"
+| "initial_events' ts n astStop s = ([], [], [], [])"
+| "initial_events' ts n astChaos s = ([], [], [], [])"
+| "initial_events' ts n (astAssume pred) s = ([], [], [], if pred s then [s] else [])"
+| "initial_events' ts n (astEvolve f pred) s = ([], [], [], [if pred s then s else f ts s] )"
+| "initial_events' ts n (astSyncPrefix e P) s = ([Visible (build\<^bsub>e\<^esub> ())], [], [], [])"
+| "initial_events' ts n (astEventPrefix e P) s = ([Visible e], [], [], [])"
+| "initial_events' ts n (astOutputPrefix f P) s = ([Visible (f s)], [], [], [])"
+| "initial_events' ts n (astInputPrefix F re) s = ([], [(\<lambda>e. (Not o Option.is_none o F) e, re)], [], [])"
 | "initial_events' ts n (astSeq P Q) s =
     (case initial_events' ts n P s of
-        (_, _, _, Some s) \<Rightarrow> initial_events' ts n Q s
-      | r \<Rightarrow> r)"
-| "initial_events' ts n (astGuard pred P) s = (if pred s then initial_events' ts n P s else ([], [], [], None))"
+        (ks, uks, hs, ss) \<Rightarrow>
+          (case concat_initials (map (\<lambda>s'. initial_events' ts n Q s') ss) of
+              (ks', uks', hs', ss') \<Rightarrow> (ks @ ks', uks @ uks', hs @ hs', ss')))"
+| "initial_events' ts n (astGuard pred P) s = (if pred s then initial_events' ts n P s else ([], [], [], []))"
 | "initial_events' ts n (astCond pred P Q) s = (if pred s then initial_events' ts n P s else initial_events' ts n Q s)"
 | "initial_events' ts n (astIntChoice P Q) s =
   (case (initial_events' ts n P s, initial_events' ts n Q s) of
-      ((knowns1, unknowns1, hiddens1, _), (knowns2, unknowns2, hiddens2, _)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, None))"
+      ((knowns1, unknowns1, hiddens1, ss1), (knowns2, unknowns2, hiddens2, ss2)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, ss1 @ ss2))"
 | "initial_events' ts n (astExtChoice P Q) s =
   (case (initial_events' ts n P s, initial_events' ts n Q s) of
-      ((knowns1, unknowns1, hiddens1, _), (knowns2, unknowns2, hiddens2, _)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, None))"
+      ((knowns1, unknowns1, hiddens1, ss1), (knowns2, unknowns2, hiddens2, ss2)) \<Rightarrow> (knowns1 @ knowns2, unknowns1 @ unknowns2, hiddens1 @ hiddens2, ss1 @ ss2))"
 | "initial_events' ts n (astParallelAct mrg cs P Q) s =
   (case (initial_events' ts n P s, initial_events' ts n Q s) of
-      ((ks1, uks1, hs1, opt1), (ks2, uks2, hs2, opt2)) \<Rightarrow>
+      ((ks1, uks1, hs1, ss1), (ks2, uks2, hs2, ss2)) \<Rightarrow>
         (merge_known_initials cs (ks1, uks1) (ks2, uks2),
           merge_unknown_initials cs (ks1, uks1) (ks2, uks2),
           hs1 @ hs2,
-          case (opt1, opt2) of (Some s1, Some s2) \<Rightarrow> Some (mrg s s1 s2) | _ \<Rightarrow> None))"
+          [mrg s s1 s2. s1 \<leftarrow> ss1, s2 \<leftarrow> ss2] ))"
 | "initial_events' ts n (astRec m F) s = initial_events' ts n (F m) s"
 | "initial_events' ts n (astHide P S) s =
     (case initial_events' ts n P s of
@@ -1893,14 +1897,14 @@ function (sequential) initial_events' :: "real \<Rightarrow> nat \<Rightarrow> (
                 case_option re snd (List.find (\<lambda>(x,y). fast_equal x re) (the (set_to_list f))))) unknowns,
             hiddens,
             opt))"
-| "initial_events' ts n (astInterruptCond P pred) s = (if pred s then ([], [], [], None) else initial_events' ts n P s)"
+| "initial_events' ts n (astInterruptCond P pred) s = (if pred s then ([], [], [], []) else initial_events' ts n P s)"
 | "initial_events' ts n (astTimeout P f Q) s =
     (if f s \<le> 0 then
       initial_events' ts n Q s
     else
       case initial_events' ts n P s of
-          (ks, uks, hs, Some s') \<Rightarrow> initial_events' ts n Q s'
-        | (ks, uks, hs, None) \<Rightarrow> (ks, uks, hs, None))"
+          (ks, uks, hs, s' # ss) \<Rightarrow> concat_initials (map (\<lambda>s''. initial_events' ts n Q s'') (s' # ss))
+        | (ks, uks, hs, []) \<Rightarrow> (ks, uks, hs, []))"
 | "initial_events' ts n (astInterrupt P Q) s = (initial_events' ts n P s)"
   by (pat_completeness, auto)
 termination
