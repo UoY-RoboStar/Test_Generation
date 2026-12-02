@@ -372,3 +372,5 @@ generate_tests_rct[testgen_timeout=10000, testgen_verbose=true, testgen_consts_b
     RescueDrone_mTransTarget_Output9
   RoboWorld = RescueRoboWorld RescueRoboWorld_pred
   Iterations = 1
+
+end
