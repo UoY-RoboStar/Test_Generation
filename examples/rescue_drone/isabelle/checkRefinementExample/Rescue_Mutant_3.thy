@@ -74,7 +74,7 @@ where
 
 " Active_Off_stm_ref0_Finder_Rescue = 	(Skip;; (Behaviour_Off_stm_ref0_Finder_Rescue;; Exiting_Off_stm_ref0_Finder_Rescue)) " |
 
-" Exiting_Off_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; (exited_stm_ref0_Finder_Rescue \<rightarrow> Inactive_Off_stm_ref0_Finder_Rescue))) "
+" Exiting_Off_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_stm_ref0_Finder_Rescue \<rightarrow> Skip));; Inactive_Off_stm_ref0_Finder_Rescue))) "
 
 definition Termination_Looking_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where
 " Termination_Looking_stm_ref0_Finder_Rescue = 	(terminate \<rightarrow> Skip) "
@@ -99,7 +99,7 @@ where
 
 " Active_Looking_stm_ref0_Finder_Rescue = 	(CALL__move(LV_stm_ref0_Finder_Rescue);; (Behaviour_Looking_stm_ref0_Finder_Rescue;; Exiting_Looking_stm_ref0_Finder_Rescue)) " |
 
-" Exiting_Looking_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; (exited_stm_ref0_Finder_Rescue \<rightarrow> Inactive_Looking_stm_ref0_Finder_Rescue))) "
+" Exiting_Looking_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_stm_ref0_Finder_Rescue \<rightarrow> Skip));; Inactive_Looking_stm_ref0_Finder_Rescue))) "
 
 definition Termination_Delivering_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where
 " Termination_Delivering_stm_ref0_Finder_Rescue = 	(terminate \<rightarrow> Skip) "
@@ -124,7 +124,7 @@ where
 
 " Active_Delivering_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> Skip);; (Behaviour_Delivering_stm_ref0_Finder_Rescue;; Exiting_Delivering_stm_ref0_Finder_Rescue)) " |
 
-" Exiting_Delivering_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; (exited_stm_ref0_Finder_Rescue \<rightarrow> Inactive_Delivering_stm_ref0_Finder_Rescue))) "
+" Exiting_Delivering_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_stm_ref0_Finder_Rescue \<rightarrow> Skip));; Inactive_Delivering_stm_ref0_Finder_Rescue))) "
 
 definition Termination_Returning_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where
 " Termination_Returning_stm_ref0_Finder_Rescue = 	(terminate \<rightarrow> Skip) "
@@ -149,7 +149,7 @@ where
 
 " Active_Returning_stm_ref0_Finder_Rescue = 	(Skip;; (Behaviour_Returning_stm_ref0_Finder_Rescue;; Exiting_Returning_stm_ref0_Finder_Rescue)) " |
 
-" Exiting_Returning_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; (exited_stm_ref0_Finder_Rescue \<rightarrow> Inactive_Returning_stm_ref0_Finder_Rescue))) "
+" Exiting_Returning_stm_ref0_Finder_Rescue = 	((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_stm_ref0_Finder_Rescue \<rightarrow> Skip));; Inactive_Returning_stm_ref0_Finder_Rescue))) "
 
 definition composeNodes_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where
 " composeNodes_stm_ref0_Finder_Rescue = 	((((Inactive_Looking_stm_ref0_Finder_Rescue
@@ -165,17 +165,17 @@ definition composeNodes_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" w
 recursive
   Trans_stm_ref0_Finder_Rescue :: "NIDS_stm_ref0_Finder_Rescue \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Trans_stm_ref0_Finder_Rescue(n) = 	((assume True (Trans_stm_ref0_Finder_Rescue(n)) ((((((((n = NID_Off_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; (SSTOP \<triangle> Skip)));; (enter_Looking_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Looking_stm_ref0_Finder_Rescue))))))))
+" Trans_stm_ref0_Finder_Rescue(n__id) = 	((assume True (Trans_stm_ref0_Finder_Rescue(n__id)) ((((((((n__id = NID_Off_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; (SSTOP \<triangle> Skip)));; (enter_Looking_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Looking_stm_ref0_Finder_Rescue))))))))
                                        	  \<box>
-                                       	  ((n = NID_Looking_stm_ref0_Finder_Rescue) \<^bold>& (((found__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (SSTOP \<triangle> (land_out \<rightarrow> Skip)));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
+                                        	  ((n__id = NID_Looking_stm_ref0_Finder_Rescue) \<^bold>& (((found_stm_ref0_Finder_Rescue__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (SSTOP \<triangle> (land_out \<rightarrow> Skip)));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
                                        	  \<box>
-                                       	  ((n = NID_Delivering_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; ((SSTOP \<triangle> Skip);; (CALL__turnBack;; ((SSTOP \<triangle> Skip);; CALL__move(LV_stm_ref0_Finder_Rescue))))));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
+                                        	  ((n__id = NID_Delivering_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; ((SSTOP \<triangle> Skip);; (CALL__turnBack;; ((SSTOP \<triangle> Skip);; CALL__move(LV_stm_ref0_Finder_Rescue))))));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
                                        	  \<box>
-                                       	  ((n = NID_i0_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue \<rightarrow> Skip);; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))
+                                        	  ((n__id = NID_i0_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue \<rightarrow> Skip);; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))
                                        	  \<box>
-                                       	  ((n = NID_Returning_stm_ref0_Finder_Rescue) \<^bold>& (((origin__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (CALL__turnBack;; ((SSTOP \<triangle> Skip);; (SSTOP \<triangle> (land_out \<rightarrow> Skip)))));; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue)))))))))
+                                        	  ((n__id = NID_Returning_stm_ref0_Finder_Rescue) \<^bold>& (((origin_stm_ref0_Finder_Rescue__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (CALL__turnBack;; ((SSTOP \<triangle> Skip);; (SSTOP \<triangle> (land_out \<rightarrow> Skip)))));; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue)))))))))
                                        	  \<box>
-                                       	  (share \<rightarrow> Trans_stm_ref0_Finder_Rescue(n)))
+                                        	  (share \<rightarrow> Trans_stm_ref0_Finder_Rescue(n__id)))
                                        	  \<box>
                                        	  (((interrupt_stm_ref0_Finder_Rescue \<rightarrow> (SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip)));; (SSTOP \<triangle> (exited_stm_ref0_Finder_Rescue \<rightarrow> (terminate \<rightarrow> Skip))))
                                        	  \<box>
@@ -184,27 +184,27 @@ where
 recursive
   Transc_stm_ref0_Finder_Rescue :: "NIDS_stm_ref0_Finder_Rescue \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Transc_stm_ref0_Finder_Rescue(n) = 	((assume True (Transc_stm_ref0_Finder_Rescue(n)) ((((((n = NID_Off_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; (SSTOP \<triangle> Skip)));; (enter_Looking_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Looking_stm_ref0_Finder_Rescue))))))))
+" Transc_stm_ref0_Finder_Rescue(n__id) = 	((assume True (Transc_stm_ref0_Finder_Rescue(n__id)) ((((((n__id = NID_Off_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; (SSTOP \<triangle> Skip)));; (enter_Looking_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Looking_stm_ref0_Finder_Rescue))))))))
                                         	  \<box>
-                                        	  ((n = NID_Looking_stm_ref0_Finder_Rescue) \<^bold>& (((found__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (SSTOP \<triangle> (land_out \<rightarrow> Skip)));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
+                                         	  ((n__id = NID_Looking_stm_ref0_Finder_Rescue) \<^bold>& (((found_stm_ref0_Finder_Rescue__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (SSTOP \<triangle> (land_out \<rightarrow> Skip)));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
                                         	  \<box>
-                                        	  ((n = NID_Delivering_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; ((SSTOP \<triangle> Skip);; (CALL__turnBack;; ((SSTOP \<triangle> Skip);; CALL__move(LV_stm_ref0_Finder_Rescue))))));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
+                                         	  ((n__id = NID_Delivering_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> ((SSTOP \<triangle> (takeoff_out \<rightarrow> Skip));; ((SSTOP \<triangle> Skip);; (CALL__turnBack;; ((SSTOP \<triangle> Skip);; CALL__move(LV_stm_ref0_Finder_Rescue))))));; (enter_Delivering_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Delivering_stm_ref0_Finder_Rescue)))))))))
                                         	  \<box>
-                                        	  ((n = NID_i0_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue \<rightarrow> Skip);; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))
+                                         	  ((n__id = NID_i0_stm_ref0_Finder_Rescue) \<^bold>& (((internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue \<rightarrow> Skip);; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))
                                         	  \<box>
-                                        	  ((n = NID_Returning_stm_ref0_Finder_Rescue) \<^bold>& (((origin__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (CALL__turnBack;; ((SSTOP \<triangle> Skip);; (SSTOP \<triangle> (land_out \<rightarrow> Skip)))));; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))))))) "
+                                         	  ((n__id = NID_Returning_stm_ref0_Finder_Rescue) \<^bold>& (((origin_stm_ref0_Finder_Rescue__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_stm_ref0_Finder_Rescue \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_stm_ref0_Finder_Rescue \<rightarrow> (CALL__turnBack;; ((SSTOP \<triangle> Skip);; (SSTOP \<triangle> (land_out \<rightarrow> Skip)))));; (enter_Off_stm_ref0_Finder_Rescue \<rightarrow> Transc_stm_ref0_Finder_Rescue(NID_Off_stm_ref0_Finder_Rescue))))))))))) "
 
 definition ncCoreBehaviour_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where
 " ncCoreBehaviour_stm_ref0_Finder_Rescue = 	((cRename \<lbrace> share \<mapsto> share \<rbrace> ((cRename \<lbrace> interrupt_Off_stm_ref0_Finder_Rescue \<mapsto> internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue,
-                                              	     interrupt_Looking_stm_ref0_Finder_Rescue \<mapsto> found__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue,
+                                           	     interrupt_Looking_stm_ref0_Finder_Rescue \<mapsto> found_stm_ref0_Finder_Rescue__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue,
                                               	     interrupt_Delivering_stm_ref0_Finder_Rescue \<mapsto> internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue,
                                               	     interrupt_i0_stm_ref0_Finder_Rescue \<mapsto> internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue,
-                                              	     interrupt_Returning_stm_ref0_Finder_Rescue \<mapsto> origin__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue,
+                                           	     interrupt_Returning_stm_ref0_Finder_Rescue \<mapsto> origin_stm_ref0_Finder_Rescue__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue,
+                                           	     interrupt_Off_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue,
+                                           	     interrupt_Delivering_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue,
                                               	     interrupt_Returning_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue,
-                                              	     interrupt_Looking_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue,
-                                              	     interrupt_Delivering_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue,
-                                              	     interrupt_Off_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue \<rbrace> (composeNodes_stm_ref0_Finder_Rescue))))
-                                              	  \<lbrakk> \<^bold>0 | \<lbrace> found__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue,enter_Delivering_stm_ref0_Finder_Rescue,enter_Returning_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue,enter_Off_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue,interrupt_stm_ref0_Finder_Rescue,enter_Looking_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue,origin__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue,exited_stm_ref0_Finder_Rescue,exit_stm_ref0_Finder_Rescue,share,terminate,enter_i0_stm_ref0_Finder_Rescue \<rbrace> | \<^bold>0 \<rbrakk> 
+                                           	     interrupt_Looking_stm_ref0_Finder_Rescue \<mapsto> interrupt_stm_ref0_Finder_Rescue \<rbrace> (composeNodes_stm_ref0_Finder_Rescue))))
+                                           	  \<lbrakk> \<^bold>0 | \<lbrace> enter_Delivering_stm_ref0_Finder_Rescue,enter_Returning_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_Off_stm_ref0_Finder_Rescue,enter_Off_stm_ref0_Finder_Rescue,origin_stm_ref0_Finder_Rescue__in\<^bold>.NID_Returning_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_Delivering_stm_ref0_Finder_Rescue,interrupt_stm_ref0_Finder_Rescue,enter_Looking_stm_ref0_Finder_Rescue,found_stm_ref0_Finder_Rescue__in\<^bold>.NID_Looking_stm_ref0_Finder_Rescue,internal__stm_ref0_Finder_Rescue\<^bold>.NID_i0_stm_ref0_Finder_Rescue,exited_stm_ref0_Finder_Rescue,exit_stm_ref0_Finder_Rescue,share,terminate,enter_i0_stm_ref0_Finder_Rescue \<rbrace> | \<^bold>0 \<rbrakk>
                                               	  (cRename \<lbrace> share \<mapsto> share \<rbrace> ((enter_i0_stm_ref0_Finder_Rescue \<rightarrow> Trans_stm_ref0_Finder_Rescue(NID_i0_stm_ref0_Finder_Rescue))))) "
 
 definition ncBehaviour_stm_ref0_Finder_Rescue :: "(mychan, unit) cyphyaction" where

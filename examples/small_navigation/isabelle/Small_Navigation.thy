@@ -6,7 +6,6 @@ begin
 
 subsection \<open> Prelude \<close>
 
-(* Changed lit_vars to declare [[literal_variables]] because lit_vars could not be found in the imported library. *)
 declare [[literal_variables]]
 unbundle Circus_Syntax
 
@@ -38,18 +37,17 @@ subsection \<open> Model \<close>
 	
 (* Changed datatype to enumtype because code generation needs NIDS_Navigation_small_navigation to instantiate enum. *)
 enumtype NIDS_Navigation_small_navigation =
-	NID_i0_Navigation_small_navigation | 
-	NID_WaitTarget_Navigation_small_navigation | 
-	NID_WaitForPose_Navigation_small_navigation | 
-	NID_CheckPosition_Navigation_small_navigation | 
-	NID_WaitMoveApplied_Navigation_small_navigation | 
-	NID_WaitStopApplied_Navigation_small_navigation | 
-	NID_f0_Navigation_small_navigation
+	"NID_i0_Navigation_small_navigation" | 
+	"NID_WaitTarget_Navigation_small_navigation" | 
+	"NID_WaitForPose_Navigation_small_navigation" | 
+	"NID_CheckPosition_Navigation_small_navigation" | 
+	"NID_WaitMoveApplied_Navigation_small_navigation" | 
+	"NID_WaitStopApplied_Navigation_small_navigation" | 
+	"NID_f0_Navigation_small_navigation"
 
 
 
 \<comment> \<open>Channel Declaration\<close>
-(* Removed the | lines between channel groups because chantype does not accept them. *)
 chantype mychan = 
 share :: unit
 \<comment> \<open>terminate_channel\<close>
@@ -85,11 +83,11 @@ OAApplied_in :: unit
 OAApplied_out :: unit 
 proposal_in :: "core_nat"
 proposal_out :: "core_nat"
-setTarget__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
-targetReached__in :: "NIDS_Navigation_small_navigation"
-globalpose__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
-OAApplied__in :: "NIDS_Navigation_small_navigation"
-proposal__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
+setTarget_Navigation_small_navigation__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
+targetReached_Navigation_small_navigation__in :: "NIDS_Navigation_small_navigation"
+globalpose_Navigation_small_navigation__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
+OAApplied_Navigation_small_navigation__in :: "NIDS_Navigation_small_navigation"
+proposal_Navigation_small_navigation__in :: "(NIDS_Navigation_small_navigation\<times>core_nat)"
 \<comment> \<open>junction_channel_in_stmbd_i0_Navigation_small_navigation\<close>
 
 enter_i0_Navigation_small_navigation :: unit 
@@ -174,7 +172,6 @@ definition "internal_events_in_stmbd_Navigation_small_navigation = \<lbrace>
 	  interrupt_Navigation_small_navigation, 
 	  exited_Navigation_small_navigation \<rbrace>"
 	
-(* Changed the empty channel set \<lbrace> \<rbrace> to ({} :: mychan set) because Isabelle cannot parse the generated form. *)
 definition "shared_variable_events_in_stmbd_Navigation_small_navigation = ({} :: mychan set)"
 	
 definition "sem__events_stm_Navigation_small_navigation = \<lbrace> 
@@ -188,18 +185,15 @@ definition norm :: "real \<Rightarrow> (real \<times> real) \<Rightarrow> (real 
                               * (snd(r') - fst(r'))) + fst(r')"
                               
 
-abbreviation "assume b Q P \<equiv> (if b then P else aviol \<rightarrow> Q)"
-(* Changed STOP to Stop because STOP could not be found in the imported library. *)
-abbreviation "guar b P \<equiv> (if b then P else gviol \<rightarrow> Stop)"
+abbreviation "assume b__a Q__a P__a \<equiv> (if b__a then P__a else aviol \<rightarrow> Q__a)"
+abbreviation "guar b__a P__a \<equiv> (if b__a then P__a else gviol \<rightarrow> Stop)"
 
 
 
-(* Added renameTriggerEvents because the generated renaming leaves x unbound, which Isabelle rejects. *)
 definition renameTriggerEvents_Navigation_small_navigation :: "(mychan \<times> mychan) set" where
-  "renameTriggerEvents_Navigation_small_navigation = \<lbrace> globalpose__in (n, v) \<mapsto> globalpose_in v | (n, v). True \<rbrace> \<union>
-     \<lbrace> OAApplied__in n \<mapsto> OAApplied_in () | n. True \<rbrace> \<union>
-     \<lbrace> setTarget__in (n, v) \<mapsto> setTarget_in v | (n, v). True \<rbrace>"
-(* Changed the action type from action to cyphyaction and added the | between equations. *)
+  "renameTriggerEvents_Navigation_small_navigation = \<lbrace> globalpose_Navigation_small_navigation__in (n, v) \<mapsto> globalpose_in v | (n, v). True \<rbrace> \<union>
+     \<lbrace> OAApplied_Navigation_small_navigation__in n \<mapsto> OAApplied_in () | n. True \<rbrace> \<union>
+     \<lbrace> setTarget_Navigation_small_navigation__in (n, v) \<mapsto> setTarget_in v | (n, v). True \<rbrace>"
 
 (* SSTOP is defined as an lfp directly, since recursive cannot unfold a block that refers to
    a process from an earlier recursive block. SSTOP_unfold restates the original equation. *)
@@ -248,7 +242,7 @@ where
 
 " Active_WaitTarget_Navigation_small_navigation = 	(Skip;; (Behaviour_WaitTarget_Navigation_small_navigation;; Exiting_WaitTarget_Navigation_small_navigation)) " |
 
-" Exiting_WaitTarget_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; (exited_Navigation_small_navigation \<rightarrow> Inactive_WaitTarget_Navigation_small_navigation))) "
+" Exiting_WaitTarget_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_Navigation_small_navigation \<rightarrow> Skip));; Inactive_WaitTarget_Navigation_small_navigation))) "
 
 definition Termination_WaitForPose_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " Termination_WaitForPose_Navigation_small_navigation = 	(terminate \<rightarrow> Skip) "
@@ -273,7 +267,7 @@ where
 
 " Active_WaitForPose_Navigation_small_navigation = 	(Skip;; (Behaviour_WaitForPose_Navigation_small_navigation;; Exiting_WaitForPose_Navigation_small_navigation)) " |
 
-" Exiting_WaitForPose_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; (exited_Navigation_small_navigation \<rightarrow> Inactive_WaitForPose_Navigation_small_navigation))) "
+" Exiting_WaitForPose_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_Navigation_small_navigation \<rightarrow> Skip));; Inactive_WaitForPose_Navigation_small_navigation))) "
 
 definition Termination_CheckPosition_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " Termination_CheckPosition_Navigation_small_navigation = 	(terminate \<rightarrow> Skip) "
@@ -314,7 +308,7 @@ where
 
 " Active_WaitMoveApplied_Navigation_small_navigation = 	(Skip;; (Behaviour_WaitMoveApplied_Navigation_small_navigation;; Exiting_WaitMoveApplied_Navigation_small_navigation)) " |
 
-" Exiting_WaitMoveApplied_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; (exited_Navigation_small_navigation \<rightarrow> Inactive_WaitMoveApplied_Navigation_small_navigation))) "
+" Exiting_WaitMoveApplied_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_Navigation_small_navigation \<rightarrow> Skip));; Inactive_WaitMoveApplied_Navigation_small_navigation))) "
 
 definition Termination_WaitStopApplied_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " Termination_WaitStopApplied_Navigation_small_navigation = 	(terminate \<rightarrow> Skip) "
@@ -339,7 +333,7 @@ where
 
 " Active_WaitStopApplied_Navigation_small_navigation = 	(Skip;; (Behaviour_WaitStopApplied_Navigation_small_navigation;; Exiting_WaitStopApplied_Navigation_small_navigation)) " |
 
-" Exiting_WaitStopApplied_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; (exited_Navigation_small_navigation \<rightarrow> Inactive_WaitStopApplied_Navigation_small_navigation))) "
+" Exiting_WaitStopApplied_Navigation_small_navigation = 	((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (Skip;; ((SSTOP \<triangle> (exited_Navigation_small_navigation \<rightarrow> Skip));; Inactive_WaitStopApplied_Navigation_small_navigation))) "
 
 definition Termination_f0_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " Termination_f0_Navigation_small_navigation = 	(terminate \<rightarrow> Skip) "
@@ -365,7 +359,6 @@ where
 
 " Interrupted_f0_Navigation_small_navigation = 	(SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> (exited_Navigation_small_navigation \<rightarrow> InactiveFn_f0_Navigation_small_navigation))) "
 
-(* Changed \<lbrakk> | cs | \<rbrakk> to \<lbrakk> \<^bold>0 | cs | \<^bold>0 \<rbrakk>, here and below, because Isabelle cannot parse the omitted name sets. *)
 definition composeNodes_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " composeNodes_Navigation_small_navigation = 	((((((InactiveFn_f0_Navigation_small_navigation
                                              	  \<lbrakk> \<^bold>0 | \<lbrace> share,terminate \<rbrace> | \<^bold>0 \<rbrakk> 
@@ -384,21 +377,21 @@ definition composeNodes_Navigation_small_navigation :: "(mychan, unit) cyphyacti
 recursive
   Trans_Navigation_small_navigation :: "NIDS_Navigation_small_navigation \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Trans_Navigation_small_navigation(n) = 	((SSTOP \<triangle> (get_position_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (get_target_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (assume True (Trans_Navigation_small_navigation(n)) ((((((((((n = NID_i0_Navigation_small_navigation) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitTarget_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitTarget_Navigation_small_navigation)))))
+" Trans_Navigation_small_navigation(n__id) = 	((SSTOP \<triangle> (get_position_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (get_target_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (assume True (Trans_Navigation_small_navigation(n__id)) ((((((((((n__id = NID_i0_Navigation_small_navigation) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitTarget_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitTarget_Navigation_small_navigation)))))
                                          	  \<box>
-                                         	  ((n = NID_WaitTarget_Navigation_small_navigation) \<^bold>& (((setTarget__in\<^bold>.NID_WaitTarget_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_target_Navigation_small_navigation\<^bold>!target_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
+                                                	  ((n__id = NID_WaitTarget_Navigation_small_navigation) \<^bold>& (((setTarget_Navigation_small_navigation__in\<^bold>.NID_WaitTarget_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_target_Navigation_small_navigation\<^bold>!target_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
                                          	  \<box>
-                                         	  ((n = NID_WaitForPose_Navigation_small_navigation) \<^bold>& (((globalpose__in\<^bold>.NID_WaitForPose_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_position_Navigation_small_navigation\<^bold>!position_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_CheckPosition_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_CheckPosition_Navigation_small_navigation)))))))))
+                                                	  ((n__id = NID_WaitForPose_Navigation_small_navigation) \<^bold>& (((globalpose_Navigation_small_navigation__in\<^bold>.NID_WaitForPose_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_position_Navigation_small_navigation\<^bold>!position_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_CheckPosition_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_CheckPosition_Navigation_small_navigation)))))))))
                                          	  \<box>
-                                         	  ((n = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation < target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!1 \<rightarrow> Skip)));; (enter_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitMoveApplied_Navigation_small_navigation))))))))
+                                                	  ((n__id = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation < target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!1 \<rightarrow> Skip)));; (enter_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitMoveApplied_Navigation_small_navigation))))))))
                                          	  \<box>
-                                         	  ((n = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation \<ge> target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!0 \<rightarrow> Skip)));; (enter_WaitStopApplied_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitStopApplied_Navigation_small_navigation))))))))
+                                                	  ((n__id = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation \<ge> target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!0 \<rightarrow> Skip)));; (enter_WaitStopApplied_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitStopApplied_Navigation_small_navigation))))))))
                                          	  \<box>
-                                         	  ((n = NID_WaitMoveApplied_Navigation_small_navigation) \<^bold>& (((OAApplied__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
+                                                	  ((n__id = NID_WaitMoveApplied_Navigation_small_navigation) \<^bold>& (((OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
                                          	  \<box>
-                                         	  ((n = NID_WaitStopApplied_Navigation_small_navigation) \<^bold>& (((OAApplied__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (targetReached_out \<rightarrow> Skip)));; (enter_f0_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_f0_Navigation_small_navigation)))))))))
+                                                	  ((n__id = NID_WaitStopApplied_Navigation_small_navigation) \<^bold>& (((OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (targetReached_out \<rightarrow> Skip)));; (enter_f0_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_f0_Navigation_small_navigation)))))))))
                                          	  \<box>
-                                         	  (share \<rightarrow> Trans_Navigation_small_navigation(n)))
+                                                	  (share \<rightarrow> Trans_Navigation_small_navigation(n__id)))
                                          	  \<box>
                                          	  (((interrupt_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip)));; (SSTOP \<triangle> (exited_Navigation_small_navigation \<rightarrow> (terminate \<rightarrow> Skip))))
                                          	  \<box>
@@ -407,45 +400,40 @@ where
 recursive
   Transc_Navigation_small_navigation :: "NIDS_Navigation_small_navigation \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Transc_Navigation_small_navigation(n) = 	((SSTOP \<triangle> (get_position_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (get_target_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (assume True (Transc_Navigation_small_navigation(n)) (((((((((n = NID_i0_Navigation_small_navigation) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitTarget_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitTarget_Navigation_small_navigation)))))
+" Transc_Navigation_small_navigation(n__id) = 	((SSTOP \<triangle> (get_position_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (get_target_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (assume True (Transc_Navigation_small_navigation(n__id)) (((((((((n__id = NID_i0_Navigation_small_navigation) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitTarget_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitTarget_Navigation_small_navigation)))))
                                           	  \<box>
-                                          	  ((n = NID_WaitTarget_Navigation_small_navigation) \<^bold>& (((setTarget__in\<^bold>.NID_WaitTarget_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_target_Navigation_small_navigation\<^bold>!target_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
+                                                 	  ((n__id = NID_WaitTarget_Navigation_small_navigation) \<^bold>& (((setTarget_Navigation_small_navigation__in\<^bold>.NID_WaitTarget_Navigation_small_navigation\<^bold>?target_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_target_Navigation_small_navigation\<^bold>!target_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
                                           	  \<box>
-                                          	  ((n = NID_WaitForPose_Navigation_small_navigation) \<^bold>& (((globalpose__in\<^bold>.NID_WaitForPose_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_position_Navigation_small_navigation\<^bold>!position_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_CheckPosition_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_CheckPosition_Navigation_small_navigation)))))))))
+                                                 	  ((n__id = NID_WaitForPose_Navigation_small_navigation) \<^bold>& (((globalpose_Navigation_small_navigation__in\<^bold>.NID_WaitForPose_Navigation_small_navigation\<^bold>?position_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (set_position_Navigation_small_navigation\<^bold>!position_Navigation_small_navigation \<rightarrow> Skip)));; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_CheckPosition_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_CheckPosition_Navigation_small_navigation)))))))))
                                           	  \<box>
-                                          	  ((n = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation < target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!1 \<rightarrow> Skip)));; (enter_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitMoveApplied_Navigation_small_navigation))))))))
+                                                 	  ((n__id = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation < target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!1 \<rightarrow> Skip)));; (enter_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitMoveApplied_Navigation_small_navigation))))))))
                                           	  \<box>
-                                          	  ((n = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation \<ge> target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!0 \<rightarrow> Skip)));; (enter_WaitStopApplied_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitStopApplied_Navigation_small_navigation))))))))
+                                                 	  ((n__id = NID_CheckPosition_Navigation_small_navigation) \<^bold>& ((((position_Navigation_small_navigation \<ge> target_Navigation_small_navigation)) \<^bold>& (((internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (proposal_out\<^bold>!0 \<rightarrow> Skip)));; (enter_WaitStopApplied_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitStopApplied_Navigation_small_navigation))))))))
                                           	  \<box>
-                                          	  ((n = NID_WaitMoveApplied_Navigation_small_navigation) \<^bold>& (((OAApplied__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
+                                                 	  ((n__id = NID_WaitMoveApplied_Navigation_small_navigation) \<^bold>& (((OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> Skip);; (enter_WaitForPose_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_WaitForPose_Navigation_small_navigation)))))))))
                                           	  \<box>
-                                          	  ((n = NID_WaitStopApplied_Navigation_small_navigation) \<^bold>& (((OAApplied__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (targetReached_out \<rightarrow> Skip)));; (enter_f0_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_f0_Navigation_small_navigation)))))))))
+                                                 	  ((n__id = NID_WaitStopApplied_Navigation_small_navigation) \<^bold>& (((OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation \<rightarrow> Skip);; ((SSTOP \<triangle> (exit_Navigation_small_navigation \<rightarrow> Skip));; (SSTOP \<triangle> ((exited_Navigation_small_navigation \<rightarrow> (SSTOP \<triangle> (targetReached_out \<rightarrow> Skip)));; (enter_f0_Navigation_small_navigation \<rightarrow> Transc_Navigation_small_navigation(NID_f0_Navigation_small_navigation)))))))))
                                           	  \<box>
-                                             	  ((n = NID_f0_Navigation_small_navigation) \<^bold>& ((terminate \<rightarrow> Skip))))))))) "
+                                                 	  ((n__id = NID_f0_Navigation_small_navigation) \<^bold>& ((terminate \<rightarrow> Skip))))))))) "
 
-(* Changed \<cdot> to \<^bold>. because \<cdot> could not be found in the imported library. *)
-(* Changed the renamings [ a \<mapsto> b, ... ] to cRename \<lbrace> a \<mapsto> b, ... \<rbrace> because Isabelle cannot parse them in an equation. *)
-(* Changed Trans to Trans(NID_i0) because Trans is defined with the current node as a parameter and the generated call gives none; i0 is the initial junction. *)
 definition ncCoreBehaviour_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
-" ncCoreBehaviour_Navigation_small_navigation = 	((cRename \<lbrace> share \<mapsto> share \<rbrace> ((cRename
-                                                   	 (\<lbrace> interrupt_i0_Navigation_small_navigation \<mapsto> internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation,
+" ncCoreBehaviour_Navigation_small_navigation = 	((cRename \<lbrace> share \<mapsto> share \<rbrace> ((cRename (\<lbrace> interrupt_i0_Navigation_small_navigation \<mapsto> internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation,
                                                    	    interrupt_CheckPosition_Navigation_small_navigation \<mapsto> internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation,
-                                                   	    interrupt_WaitMoveApplied_Navigation_small_navigation \<mapsto> OAApplied__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation,
-                                                   	    interrupt_WaitStopApplied_Navigation_small_navigation \<mapsto> OAApplied__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation,
-                                                   	    interrupt_f0_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation, interrupt_WaitMoveApplied_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
-                                                   	    interrupt_WaitTarget_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation, interrupt_WaitForPose_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
+                                                   	     interrupt_WaitMoveApplied_Navigation_small_navigation \<mapsto> OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation,
+                                                   	     interrupt_WaitStopApplied_Navigation_small_navigation \<mapsto> OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation,
+                                                   	     interrupt_f0_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
+                                                   	     interrupt_WaitMoveApplied_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
+                                                   	     interrupt_WaitTarget_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
+                                                   	     interrupt_WaitForPose_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation,
                                                    	    interrupt_WaitStopApplied_Navigation_small_navigation \<mapsto> interrupt_Navigation_small_navigation \<rbrace> \<union>
-                                                   	  \<lbrace> interrupt_WaitTarget_Navigation_small_navigation \<mapsto> setTarget__in (NID_WaitTarget_Navigation_small_navigation, v) | v. True \<rbrace> \<union>
-                                                   	  \<lbrace> interrupt_WaitForPose_Navigation_small_navigation \<mapsto> globalpose__in (NID_WaitForPose_Navigation_small_navigation, v) | v. True \<rbrace>)
-                                                   	 (composeNodes_Navigation_small_navigation))))
-                                                   	  \<lbrakk> \<^bold>0 | \<lbrace> exit_Navigation_small_navigation,enter_WaitForPose_Navigation_small_navigation,internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation,internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation,setTarget__in\<^bold>.NID_WaitTarget_Navigation_small_navigation,enter_f0_Navigation_small_navigation,globalpose__in\<^bold>.NID_WaitForPose_Navigation_small_navigation,OAApplied__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation,interrupt_Navigation_small_navigation,enter_i0_Navigation_small_navigation,enter_WaitStopApplied_Navigation_small_navigation,OAApplied__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation,share,terminate,enter_WaitMoveApplied_Navigation_small_navigation,exited_Navigation_small_navigation,enter_WaitTarget_Navigation_small_navigation,enter_CheckPosition_Navigation_small_navigation \<rbrace> | \<^bold>0 \<rbrakk>
+                                                   	     \<lbrace> interrupt_WaitTarget_Navigation_small_navigation \<mapsto> setTarget_Navigation_small_navigation__in (NID_WaitTarget_Navigation_small_navigation, v) | v. True \<rbrace> \<union>
+                                                   	     \<lbrace> interrupt_WaitForPose_Navigation_small_navigation \<mapsto> globalpose_Navigation_small_navigation__in (NID_WaitForPose_Navigation_small_navigation, v) | v. True \<rbrace>) (composeNodes_Navigation_small_navigation))))
+                                                   	  \<lbrakk> \<^bold>0 | \<lbrace> exit_Navigation_small_navigation,enter_WaitForPose_Navigation_small_navigation,internal__Navigation_small_navigation\<^bold>.NID_i0_Navigation_small_navigation,internal__Navigation_small_navigation\<^bold>.NID_CheckPosition_Navigation_small_navigation,OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitMoveApplied_Navigation_small_navigation,enter_f0_Navigation_small_navigation,interrupt_Navigation_small_navigation,enter_i0_Navigation_small_navigation,enter_WaitStopApplied_Navigation_small_navigation,globalpose_Navigation_small_navigation__in\<^bold>.NID_WaitForPose_Navigation_small_navigation,OAApplied_Navigation_small_navigation__in\<^bold>.NID_WaitStopApplied_Navigation_small_navigation,setTarget_Navigation_small_navigation__in\<^bold>.NID_WaitTarget_Navigation_small_navigation,share,terminate,enter_WaitMoveApplied_Navigation_small_navigation,exited_Navigation_small_navigation,enter_WaitTarget_Navigation_small_navigation,enter_CheckPosition_Navigation_small_navigation \<rbrace> | \<^bold>0 \<rbrakk> 
                                                    	  (cRename \<lbrace> share \<mapsto> share \<rbrace> ((enter_i0_Navigation_small_navigation \<rightarrow> Trans_Navigation_small_navigation(NID_i0_Navigation_small_navigation))))) "
 
-(* Changed the generated renaming to cRename renameTriggerEvents. *)
 definition ncBehaviour_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " ncBehaviour_Navigation_small_navigation = 	(cRename renameTriggerEvents_Navigation_small_navigation ((ncCoreBehaviour_Navigation_small_navigation \<Zhide> \<lbrace> enter_i0_Navigation_small_navigation,enter_WaitTarget_Navigation_small_navigation,enter_WaitForPose_Navigation_small_navigation,enter_CheckPosition_Navigation_small_navigation,enter_WaitMoveApplied_Navigation_small_navigation,enter_WaitStopApplied_Navigation_small_navigation,enter_f0_Navigation_small_navigation,exit_Navigation_small_navigation,exited_Navigation_small_navigation,internal__Navigation_small_navigation \<rbrace>))) "
 
-(* Changed \<Zhide> \<lbrace> enteredSS_Navigation_small_navigation \<rbrace> to \<Zhide> enteredSS_in_stmbd_Navigation_small_navigation because only the second name is declared, and it is already a channel set. *)
 definition machineBody_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " machineBody_Navigation_small_navigation = 	((ncBehaviour_Navigation_small_navigation
                                             	  \<lbrakk> \<^bold>0 | \<lbrace> interrupt_Navigation_small_navigation \<rbrace> | \<^bold>0 \<rbrakk> 
@@ -454,7 +442,7 @@ definition machineBody_Navigation_small_navigation :: "(mychan, unit) cyphyactio
 recursive
   Memory_target_Navigation_small_navigation :: "core_nat \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Memory_target_Navigation_small_navigation(value) = 	(((get_target_Navigation_small_navigation\<^bold>!value \<rightarrow> Memory_target_Navigation_small_navigation(value))
+" Memory_target_Navigation_small_navigation(value__v) = 	(((get_target_Navigation_small_navigation\<^bold>!value__v \<rightarrow> Memory_target_Navigation_small_navigation(value__v))
                                                      	  \<box>
                                                      	  ((set_target_Navigation_small_navigation\<^bold>?x__v \<rightarrow> Memory_target_Navigation_small_navigation(x__v))
                                                      	  \<box>
@@ -463,13 +451,12 @@ where
 recursive
   Memory_position_Navigation_small_navigation :: "core_nat \<Rightarrow> (mychan, unit) cyphyaction"
 where
-" Memory_position_Navigation_small_navigation(value) = 	(((get_position_Navigation_small_navigation\<^bold>!value \<rightarrow> Memory_position_Navigation_small_navigation(value))
+" Memory_position_Navigation_small_navigation(value__v) = 	(((get_position_Navigation_small_navigation\<^bold>!value__v \<rightarrow> Memory_position_Navigation_small_navigation(value__v))
                                                        	  \<box>
                                                        	  ((set_position_Navigation_small_navigation\<^bold>?x__v \<rightarrow> Memory_position_Navigation_small_navigation(x__v))
                                                        	  \<box>
                                                           	  (terminate \<rightarrow> Skip)))) "
 
-(* Changed (0) to (0::core_nat) because each equation is type-checked on its own; without the type, Memory_target and Memory_position here are not matched to their definitions. *)
 definition varMemory_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " varMemory_Navigation_small_navigation = 	(Memory_target_Navigation_small_navigation((0::core_nat))
                                           	  \<lbrakk> \<^bold>0 | \<lbrace> terminate \<rbrace> | \<^bold>0 \<rbrakk> 
@@ -483,7 +470,6 @@ definition stateful_Navigation_small_navigation :: "(mychan, unit) cyphyaction" 
 definition sharedVarMemory_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " sharedVarMemory_Navigation_small_navigation = 	(terminate \<rightarrow> Skip) "
 
-(* Changed [ ] to cRename ({} :: mychan \<leftrightarrow> mychan) (the relation type of cRename is not fixed by the process), \<lbrace> shared \<rbrace> to \<lbrace> share \<rbrace> (the generated CSP has [| {share__} |] SKIP; reference manual, Rule 25), and \<lbrace> \<rbrace> to ({} :: mychan set). *)
 definition stm_Navigation_small_navigation :: "(mychan, unit) cyphyaction" where
 " stm_Navigation_small_navigation = 	((((cRename ({} :: mychan \<leftrightarrow> mychan) (((stateful_Navigation_small_navigation \<Zhide> \<lbrace> terminate \<rbrace>);; (SSTOP \<triangle> (terminate \<rightarrow> Skip)))))
                                        	  \<lbrakk> \<^bold>0 | \<lbrace> share \<rbrace> | \<^bold>0 \<rbrakk>
